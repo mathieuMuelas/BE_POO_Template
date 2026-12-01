@@ -1,34 +1,31 @@
+#include <Arduino.h>
 #include "Eclairage.h"
-#include <iostream>
 
-Eclairage::Eclairage() : TableauDeBord(), active(false)
+Eclairage::Eclairage(int broche) : TableauDeBord(), active(false), broche(broche)
 {
-    std::cout << "Eclairage créé (éteint)" << std::endl;
+    pinMode(broche, OUTPUT);
+    digitalWrite(broche, LOW);       // LED éteinte au départ
 }
 
-Eclairage::~Eclairage()
-{
-    std::cout << "Eclairage détruit" << std::endl;
-}
+Eclairage::~Eclairage() {}
 
 void Eclairage::activer()
 {
-    // Les booléens de Voiture sont privés : on passe par les accesseurs
     if (estAllume()) {
         active = true;
-        std::cout << "Eclairage activé" << std::endl;
+        digitalWrite(broche, HIGH);  // LED allumée
+        Serial.println("Eclairage active");
     } else {
-        std::cout << "Activation impossible : voiture éteinte" << std::endl;
+        Serial.println("Activation impossible : voiture eteinte");
     }
 }
 
 void Eclairage::desactiver()
 {
     active = false;
-    std::cout << "Eclairage désactivé" << std::endl;
+    digitalWrite(broche, LOW);       // LED éteinte
+    Serial.println("Eclairage desactive");
 }
 
-bool Eclairage::estActive() const
-{
-    return active;
-}
+bool Eclairage::estActive() const { return active; }
+

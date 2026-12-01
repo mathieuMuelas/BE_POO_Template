@@ -6,21 +6,15 @@
 class Eclairage : public TableauDeBord
 {
 private:
-    bool active;    // état de l'éclairage
+    bool active;
+    int broche;              // numéro de la broche de la LED
 
 public:
-    // Constructeur
-    Eclairage();
-
-    // Destructeur
+    Eclairage(int broche);   // la broche est donnée à la construction
     ~Eclairage();
 
-    // Activation / désactivation
-    void activer();
-    void desactiver();
-
-    // Etat
+    virtual void activer();
+    virtual void desactiver();
     bool estActive() const;
 };
-
 #endif

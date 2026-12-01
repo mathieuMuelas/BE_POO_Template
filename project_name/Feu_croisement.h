@@ -6,7 +6,7 @@
 class FeuCroisement : public Eclairage
 {
 public:
-    FeuCroisement();
+    FeuCroisement(int broche);
     ~FeuCroisement();
 
     void activer();

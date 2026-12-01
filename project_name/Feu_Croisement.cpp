@@ -1,26 +1,26 @@
-#include "Feu_croisement.h"
-#include <iostream>
+#include <Arduino.h>
+#include "FeuCroisement.h"
 
-FeuCroisement::FeuCroisement() : Eclairage()
+FeuCroisement::FeuCroisement(int broche) : Eclairage(broche)
 {
-    std::cout << "Feu de croisement créé" << std::endl;
+    Serial.println("Feu de croisement cree");
 }
 
 FeuCroisement::~FeuCroisement()
 {
-    std::cout << "Feu de croisement détruit" << std::endl;
+    Serial.println("Feu de croisement detruit");
 }
 
 void FeuCroisement::activer()
 {
-    Eclairage::activer();   // vérifie que la voiture est allumée
+    Eclairage::activer();      // vérifie l'état, allume la broche
     if (estActive()) {
-        std::cout << "-> Feux de croisement allumés" << std::endl;
+        Serial.println("-> Feux de croisement allumes");
     }
 }
 
 void FeuCroisement::desactiver()
 {
-    Eclairage::desactiver();
-    std::cout << "-> Feux de croisement éteints" << std::endl;
+    Eclairage::desactiver();   // éteint la broche
+    Serial.println("-> Feux de croisement eteints");
 }

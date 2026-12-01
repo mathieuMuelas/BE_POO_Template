@@ -1,26 +1,26 @@
-#include "Feu_route.h"
-#include <iostream>
+#include <Arduino.h>
+#include "FeuRoute.h"
 
-FeuRoute::FeuRoute() : Eclairage()
+FeuRoute::FeuRoute(int broche) : Eclairage(broche)
 {
-    std::cout << "Feu de route créé" << std::endl;
+    Serial.println("Feu de route cree");
 }
 
 FeuRoute::~FeuRoute()
 {
-    std::cout << "Feu de route détruit" << std::endl;
+    Serial.println("Feu de route detruit");
 }
 
 void FeuRoute::activer()
 {
     Eclairage::activer();
     if (estActive()) {
-        std::cout << "-> Feux de route allumés" << std::endl;
+        Serial.println("-> Feux de route allumes");
     }
 }
 
 void FeuRoute::desactiver()
 {
     Eclairage::desactiver();
-    std::cout << "-> Feux de route éteints" << std::endl;
+    Serial.println("-> Feux de route eteints");
 }
