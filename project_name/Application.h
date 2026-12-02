@@ -7,7 +7,7 @@
 #define APPLICATION_H_
 
 #include "Clignotant.h"
-
+#include "Klaxon.h"
 /**
   * @class Application
   * @brief Classe Application 
@@ -16,6 +16,7 @@ class Application
 {
   private:
     Clignotant clignotant;
+    Klaxon klaxon;
   public :
     /**
      * @fn Application();
