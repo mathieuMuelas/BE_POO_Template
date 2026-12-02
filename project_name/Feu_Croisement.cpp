@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include "Feu_croisement.h"
 
-FeuCroisement::FeuCroisement(int broche) : Eclairage(broche)
+FeuCroisement::FeuCroisement(int broche, int brocheBouton) : Eclairage(broche, brocheBouton)
 {
     Serial.println("Feu de croisement cree");
 }

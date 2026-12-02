@@ -6,7 +6,7 @@
 class FeuRoute : public Eclairage
 {
 public:
-    FeuRoute(int broche);
+    FeuRoute(int broche, int brocheBouton);
     ~FeuRoute();
 
     void activer();

@@ -7,14 +7,22 @@ class Eclairage : public TableauDeBord
 {
 private:
     bool active;
-    int broche;              // numéro de la broche de la LED
+    int broche;                       // LED
+    int brocheBouton;                 // bouton poussoir
+    bool dernierEtat;                 // dernier état lu du bouton
+    unsigned long dernierChangement;  // pour l'anti-rebond
 
 public:
-    Eclairage(int broche);   // la broche est donnée à la construction
+    Eclairage(int broche, int brocheBouton);
     ~Eclairage();
+
+    void init();            // configure les broches
+    void actualiser();      // lit le bouton (ex-gererBouton)
 
     virtual void activer();
     virtual void desactiver();
     bool estActive() const;
+
 };
+
 #endif

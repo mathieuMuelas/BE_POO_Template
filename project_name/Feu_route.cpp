@@ -1,7 +1,7 @@
 #include <Arduino.h>
 #include "Feu_route.h"
 
-FeuRoute::FeuRoute(int broche) : Eclairage(broche)
+FeuRoute::FeuRoute(int broche, int brocheBouton) : Eclairage(broche, brocheBouton)
 {
     Serial.println("Feu de route cree");
 }

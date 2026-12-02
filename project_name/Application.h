@@ -8,6 +8,8 @@
 
 #include "Clignotant.h"
 #include "Klaxon.h"
+#include "Feu_croisement.h"
+#include "Feu_route.h"
 /**
   * @class Application
   * @brief Classe Application 
@@ -17,6 +19,9 @@ class Application
   private:
     Clignotant clignotant;
     Klaxon klaxon;
+    FeuCroisement croisement;
+    FeuRoute route;
+
   public :
     /**
      * @fn Application();
