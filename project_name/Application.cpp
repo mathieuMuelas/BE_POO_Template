@@ -1,7 +1,7 @@
 #include "Application.h"
 #include <Arduino.h>
 
-Application::Application() croisement(D1, D8), route(D1, D8) {}
+Application::Application() : croisement(13, 15), route(13, 15) {} //GPIO5 = D7, GPIO15 = D8
 Application::~Application() {}
 
 void Application::init(void)
@@ -13,6 +13,7 @@ void Application::init(void)
 
     clignotant.init();
     klaxon.init();
+    essuieGlace.init();
     croisement.init();
     route.init();
     croisement.acces(true);
@@ -31,4 +32,5 @@ void Application::run(void)
     klaxon.actualiser();
     croisement.actualiser();
     route.actualiser();
+    essuieGlace.actualiser();
 }

@@ -8,7 +8,7 @@ class Klaxon : public Signalisation
 {
 private:
     static const int BP_KLAXON = 14;  // GPIO14 = D5
-    static const int BUZZER = 4;     // GPIO4 = D2
+    static const int BUZZER = 0;     // GPIO4 = D3
 
 public:
     Klaxon();

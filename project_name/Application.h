@@ -10,6 +10,7 @@
 #include "Klaxon.h"
 #include "Feu_croisement.h"
 #include "Feu_route.h"
+#include "Essuie_Glace.h"
 /**
   * @class Application
   * @brief Classe Application 
@@ -21,6 +22,7 @@ class Application
     Klaxon klaxon;
     FeuCroisement croisement;
     FeuRoute route;
+    Essuie_Glace essuieGlace;
 
   public :
     /**
